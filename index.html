@@ -686,6 +686,18 @@ footer{background:#0F243A}
 .whatsapp-access{background:linear-gradient(170deg,#23985E,#178049)!important;border-color:#ffffff55}
 .whatsapp-access-icon{background:#fff!important;color:#178049;width:50px!important;height:50px!important}
 .trust li{display:inline-flex;align-items:center;gap:6px}
+/* Planos alinhados: as duas imagens com a mesma altura */
+.pl .offer-mockup,.pl .offer-mockup--full{width:100%;aspect-ratio:1000/1172!important;height:auto;display:grid;place-items:center;overflow:hidden!important;background:radial-gradient(ellipse,#dceffa 0%,#f4fafe 72%)!important;border-radius:15px;margin:0 0 10px}
+.pl .offer-mockup img{width:100%;height:100%;object-fit:contain}
+.vplanos{display:flex;flex-direction:column;align-items:center;gap:7px;margin:16px auto 0}
+.vplanos a{position:relative;display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:16px;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#E8749A 0%,#C23E67 60%,#A9345A 100%);box-shadow:0 8px 18px #C23E6750;animation:vpPulse 1.8s ease-in-out infinite}
+.vplanos a b{font-weight:900;font-size:18px}
+.vplanos a::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid #E8749A;opacity:0;animation:vpRing 1.8s ease-out infinite}
+.vplanos a:hover{filter:brightness(1.06)}
+.vplanos small{font-weight:600;font-size:12px;color:#5B6573}
+@keyframes vpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes vpRing{0%{opacity:.7;transform:scale(.96)}100%{opacity:0;transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.vplanos a,.vplanos a::after{animation:none}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -714,6 +726,7 @@ src="https://www.facebook.com/tr?id=2456772011397531&ev=PageView&noscript=1"
 <h1 class="h1n"><span>365 Receitinhas Para Bebês,</span> <span>Dos 6 Meses aos 2 Anos</span></h1>
 <p class="h1sub">receitas práticas e testadas pela Nanna para o seu bebê comer bem todos os dias, sem você passar horas na cozinha</p>
 <div class="hchips"><span><em>⏰</em>Receitas de até 15 min</span><span><em>👶</em>Dos 6 meses aos 2 anos</span><span><em>🛒</em>Feira da semana pronta</span><span><em>🥄</em>Ponto certo em cada fase</span></div>
+<div class="vplanos"><a href="#planos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M9.5 12.5l1.8 1.8 3.4-3.6"/></svg><span>Quero meu plano por <b>R$ 10</b></span></a><small>Acesso na hora · 30 dias de garantia</small></div>
 <div class="himg"><img src="images/28792b9ffd5f7f75.webp" width="900" height="900" alt="Chef Nanna com o livro Receitinhas da Nanna" fetchpriority="high"></div>
 <p class="hsub"><b>Papinhas, bolinhos, pãezinhos, lanchinhos e sobremesas</b> em versões saudáveis e gostosas, com <b>mais de 50 semanas de cardápio prontas</b> para facilitar a sua rotina.</p>
 <a class="cta" href="#planos">QUERO AS RECEITINHAS</a>
@@ -887,7 +900,7 @@ if($('#stp'))$('#stp').textContent=fm(CFG.price2);
 $('#ppl').textContent=CFG.people.toLocaleString('pt-BR');
 $$('.buy1').forEach(a=>a.href=CFG.checkout1);$$('.buy2').forEach(a=>a.href=CFG.checkout2);
 /* Registra o início do checkout ao clicar em um dos planos. */
-document.addEventListener('click',e=>{const link=e.target.closest('a.buy1,a.buy2');if(!link||typeof fbq!=='function')return;const premium=link.classList.contains('buy2');fbq('track','InitiateCheckout',{content_name:premium?'500 Receitas Premium':'365 Receitas',content_type:'product',value:premium?CFG.price2:CFG.price1,currency:'BRL'});},true);
+document.addEventListener('click',e=>{const link=e.target.closest('a.buy1,a.buy2');if(!link||typeof fbq!=='function')return;const premium=link.classList.contains('buy2');fbq('track','InitiateCheckout',{content_name:premium?'365 Receitas + Cardápio':'365 Receitas',content_type:'product',value:premium?CFG.price2:CFG.price1,currency:'BRL'});},true);
 
 /* Carrossel de comidas: sobreposição suave, sem movimento lateral. */
 const FOOD_GALLERY={"intervalMs": 2000, "fadeMs": 650, "images": [{"top": "f4", "left": "f7", "right": "f1"}, {"top": "f12", "left": "f8", "right": "f9"}, {"top": "f5", "left": "f2", "right": "f3"}, {"top": "f11", "left": "f6", "right": "f10"}]};
