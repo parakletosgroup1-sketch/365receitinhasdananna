@@ -981,7 +981,7 @@ const PRODUCT='receitinhas-nanna';
 const db=getFirestore(initializeApp({apiKey:"AIzaSyDs8d7vR6gcqhzycJ3oPokIxnhVT-No6tE",authDomain:"lp-receitas.firebaseapp.com",projectId:"lp-receitas",storageBucket:"lp-receitas.firebasestorage.app",messagingSenderId:"137885130898",appId:"1:137885130898:web:5f76c46e409dba61e6064b"}));
 let sid;try{sid=sessionStorage.getItem('lp_sid');if(!sid){sid='lp_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);sessionStorage.setItem('lp_sid',sid);}}catch(e){sid='lp_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 const q=new URLSearchParams(location.search);
-const st={sessionId:sid,product:PRODUCT,utm_source:(q.get('utm_source')||'').toLowerCase(),utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',utm_term:q.get('utm_term')||'',device:/Mobi|Android/i.test(navigator.userAgent)?'mobile':'desktop',maxScroll:0,viewedPlans:false,clickedPlan:'',checkout:false};
+const st={sessionId:sid,product:PRODUCT,variant:'headline-papinha',utm_source:(q.get('utm_source')||'').toLowerCase(),utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',utm_term:q.get('utm_term')||'',device:/Mobi|Android/i.test(navigator.userAgent)?'mobile':'desktop',maxScroll:0,viewedPlans:false,clickedPlan:'',checkout:false};
 let first=true,timer=null;
 function write(){clearTimeout(timer);const d={...st,lastActivity:serverTimestamp()};if(first){d.enteredAt=serverTimestamp();first=false;}return setDoc(doc(db,'lp_sessions',sid),d,{merge:true}).catch(()=>{});}
 function save(){clearTimeout(timer);timer=setTimeout(write,400);}
