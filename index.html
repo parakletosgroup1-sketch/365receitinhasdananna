@@ -674,7 +674,6 @@ footer{background:#0F243A}
 .sticky a{background:linear-gradient(#D24F78,#C23E67);box-shadow:0 4px 0 #7A1F3D}
 .bar2{background:#16324F!important;color:#fff!important;font-size:13px;font-weight:800;padding:10px 12px}
 .h2o h1.h1n{color:#C23E67;font-weight:800;font-size:clamp(20px,5.9vw,36px);line-height:1.2;letter-spacing:-.025em;max-width:none;margin:0 auto}.h1n span{display:block;white-space:nowrap}
-.h2o h1.h1n{font-size:clamp(28px,9.2vw,50px);line-height:1.08;letter-spacing:-.035em}
 .h1sub{margin:12px auto 0;max-width:34ch;font-size:clamp(16px,4.4vw,19px);line-height:1.45;font-weight:600;color:#5B6573}
 /* garantia verde + ícones */
 .gar{background:linear-gradient(170deg,#23985E 0%,#178049 55%,#106B3C 100%)!important;color:#fff}
@@ -724,8 +723,8 @@ src="https://www.facebook.com/tr?id=2456772011397531&ev=PageView&noscript=1"
 <div class="bar2" id="bar">⏰ Esta condição acaba em <span id="pd"></span></div>
 
 <section class="h2o"><div class="fruits" aria-hidden="true"><span>🍓</span><span>🥕</span><span>🍌</span><span>🍎</span><span>🥑</span><span>🍐</span><span>🥦</span><span>🍊</span><span>🍓</span><span>🥕</span><span>🍌</span><span>🍎</span><span>🥑</span><span>🍐</span></div><div class="w c">
-<h1 class="h1n"><span>Chega de repetir</span> <span>a mesma papinha</span></h1>
-<p class="h1sub"><b>365 receitinhas e cardápio pronto</b> do 6º mês aos 2 anos: uma receita diferente para cada dia do ano.</p>
+<h1 class="h1n"><span>365 Receitinhas Para Bebês,</span> <span>Dos 6 Meses aos 2 Anos</span></h1>
+<p class="h1sub">Receitas por fase e cardápios prontos para facilitar a escolha do que preparar hoje.</p>
 <div class="hchips"><span><em>⏰</em>Receitas de até 15 min</span><span><em>👶</em>Dos 6 meses aos 2 anos</span><span><em>🛒</em>Feira da semana pronta</span><span><em>🥄</em>Ponto certo em cada fase</span></div>
 <div class="vplanos"><a href="#planos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M9.5 12.5l1.8 1.8 3.4-3.6"/></svg><span>Quero meu plano por <b>R$ 10</b></span></a><small>Acesso na hora · 30 dias de garantia</small></div>
 <div class="himg"><img src="images/28792b9ffd5f7f75.webp" width="900" height="900" alt="Chef Nanna com o livro Receitinhas da Nanna" fetchpriority="high"></div>
@@ -981,7 +980,7 @@ const PRODUCT='receitinhas-nanna';
 const db=getFirestore(initializeApp({apiKey:"AIzaSyDs8d7vR6gcqhzycJ3oPokIxnhVT-No6tE",authDomain:"lp-receitas.firebaseapp.com",projectId:"lp-receitas",storageBucket:"lp-receitas.firebasestorage.app",messagingSenderId:"137885130898",appId:"1:137885130898:web:5f76c46e409dba61e6064b"}));
 let sid;try{sid=sessionStorage.getItem('lp_sid');if(!sid){sid='lp_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);sessionStorage.setItem('lp_sid',sid);}}catch(e){sid='lp_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 const q=new URLSearchParams(location.search);
-const st={sessionId:sid,product:PRODUCT,variant:'headline-papinha',utm_source:(q.get('utm_source')||'').toLowerCase(),utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',utm_term:q.get('utm_term')||'',device:/Mobi|Android/i.test(navigator.userAgent)?'mobile':'desktop',maxScroll:0,viewedPlans:false,clickedPlan:'',checkout:false};
+const st={sessionId:sid,product:PRODUCT,variant:'headline-original-v2',utm_source:(q.get('utm_source')||'').toLowerCase(),utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',utm_term:q.get('utm_term')||'',device:/Mobi|Android/i.test(navigator.userAgent)?'mobile':'desktop',maxScroll:0,viewedPlans:false,clickedPlan:'',checkout:false};
 let first=true,timer=null;
 function write(){clearTimeout(timer);const d={...st,lastActivity:serverTimestamp()};if(first){d.enteredAt=serverTimestamp();first=false;}return setDoc(doc(db,'lp_sessions',sid),d,{merge:true}).catch(()=>{});}
 function save(){clearTimeout(timer);timer=setTimeout(write,400);}
